@@ -67,3 +67,18 @@ src/sitr.css  RTL-first styling
 ## Credits
 
 AnomaPay by Heliax. Sitr is an independent, unaffiliated entry for the hackathon's AnomaPay track.
+
+## Judge hub
+
+- Live app: https://experimentt278-code.github.io/sitr/
+- Arabic integration guide: [ar-integration-guide.md](ar-integration-guide.md)
+- Evidence for the backend gap: [docs/evidence.md](docs/evidence.md)
+- Open question to the SDK maintainers: https://github.com/anoma/anoma-app-sdk/issues/89
+
+## What works, and what does not
+
+Works, in the browser, today: AnomaPay keyring creation (`createUserKeyring`), pay-address derivation (`getUserPublicKeysFromKeyring` + `encodePayAddress`), pay-address validation (`isValidPayAddress`), a side-by-side explainer of what the chain sees in a normal transfer versus the shielded pool, and a live check of the documented hosts.
+
+Does not work, and is not simulated: any transfer, balance read, deposit or withdrawal. The published SDK 2.0.1 has no backend client and the documented hosts do not resolve. Details and reproduction steps are in [docs/evidence.md](docs/evidence.md).
+
+A keyring is not a funded account. The key is stored in this browser's `localStorage` under `sitr:seed` and is never sent to a server.
