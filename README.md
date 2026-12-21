@@ -1,4 +1,4 @@
-# Sitr — سِتر
+# Sitr : سِتر
 
 Private payments for Arabic speakers. A five-screen, Arabic-first (RTL) onboarding layer for
 [AnomaPay](https://anomapay.app), built for the **BNB Chain Privacy Hackathon**, AnomaPay track
@@ -10,13 +10,13 @@ Live: https://experimentt278-code.github.io/sitr/
 
 Sitr is a contest entry, not a product. It does exactly three things, and it does them for real:
 
-1. **Account** — creates a user keyring in the browser and derives a real AnomaPay Pay Address
+1. **Account** : creates a user keyring in the browser and derives a real AnomaPay Pay Address
    (152-character base58), deterministically from a 32-byte seed kept in local storage. Pressing
    "new address" creates a fresh one.
-2. **What the chain sees** — a side-by-side explanation of a transparent ERC-20 transfer versus a
+2. **What the chain sees** : a side-by-side explanation of a transparent ERC-20 transfer versus a
    shielded transfer through AnomaPay, including the part most explainers skip: deposits (mint) and
    withdrawals (burn) stay visible on chain. What is hidden is what happens inside the pool.
-3. **Tools** — a small diagnostics utility: validate a Pay Address, and probe the two endpoints the
+3. **Tools** : a small diagnostics utility: validate a Pay Address, and probe the two endpoints the
    SDK documentation names (`backend.anoma.money`, `indexer.anoma.money`) to see whether they answer
    from your machine.
 
@@ -54,7 +54,7 @@ The app loads the published SDK at runtime from `https://esm.sh/@anomaorg/anoma-
 (see `src/sdk.ts`). Bundling the package locally pulls viem and a large native tree into the static
 build; the functions used here are pure JavaScript, so the CDN import keeps the build small and the
 dependency surface visible. If the CDN is unreachable, the account screen simply will not create an
-address — it fails visibly rather than inventing one.
+address : it fails visibly rather than inventing one.
 
 ## Layout
 
@@ -82,3 +82,25 @@ Works, in the browser, today: AnomaPay keyring creation (`createUserKeyring`), p
 Does not work, and is not simulated: any transfer, balance read, deposit or withdrawal. The published SDK 2.0.1 has no backend client and the documented hosts do not resolve. Details and reproduction steps are in [docs/evidence.md](docs/evidence.md).
 
 A keyring is not a funded account. The key is stored in this browser's `localStorage` under `sitr:seed` and is never sent to a server.
+
+## Repository layout and how to build it
+
+The repository root holds the built site that GitHub Pages serves (`index.html` plus the hashed bundle). The source is in `src/`.
+
+```bash
+git clone https://github.com/experimentt278-code/sitr
+cd sitr
+npm install
+npm run build      # outputs to dist/
+npx vite preview   # or serve dist/ with any static server
+```
+
+If `npm run build` stops on the TypeScript step, `npx vite build --base=./` produces the same bundle; that is the command the deployed build came from.
+
+- `src/App.tsx` : the four screens (account, what the chain sees, tools, what works), Arabic first, English toggle.
+- `src/sdk.ts` : loads `@anomaorg/anoma-app-sdk@2.0.1` at runtime from esm.sh, because bundling the package pulls a large native tree into a static build.
+- `src/sitr.css` : the styles.
+- `index.html` : the static summary a reader without JavaScript sees, plus the app mount.
+- `ar-integration-guide.md` : the Arabic integration guide, written from what we actually ran.
+- `docs/evidence.md` : the reproduction commands behind the backend gap.
+- `sitr-pitch.mp4` : the 75-second walkthrough, also at https://experimentt278-code.github.io/sitr/sitr-pitch.mp4
