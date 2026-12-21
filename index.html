@@ -1,14 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sitr — سِتر</title>
-    <script type="module" crossorigin src="./index-D8qjEFFK.js"></script>
+    <title>Sitr — سِتر — private payments in Arabic, built on AnomaPay</title>
+    <meta name="description" content="Sitr is an Arabic-first front end for private payments on AnomaPay, built for the BNB Chain Privacy Hackathon (AnomaPay track). It creates a real AnomaPay keyring and pay address in the browser, explains what the chain sees, and states plainly that no transfer is possible while the published SDK has no backend client." />
+    <script type="module" crossorigin src="./index-CY8XaMPR.js"></script>
     <link rel="stylesheet" crossorigin href="./index-BUEjfAoN.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Sitr — سِتر</h1>
+        <p><strong>Private payments, in Arabic. An entry for the AnomaPay track of the BNB Chain Privacy Hackathon.</strong></p>
+        <h2>What this app does</h2>
+        <ul>
+          <li>Creates a real AnomaPay keyring in the browser with <code>createUserKeyring</code> from <code>@anomaorg/anoma-app-sdk</code> 2.0.1.</li>
+          <li>Derives a real pay address with <code>getUserPublicKeysFromKeyring</code> and <code>encodePayAddress</code> (152 characters, deterministic per seed).</li>
+          <li>Validates any pay address with <code>isValidPayAddress</code>, so a developer can check an address before shipping.</li>
+          <li>Explains, side by side, what an observer sees in a normal on-chain transfer and inside the AnomaPay shielded pool, including that mint and burn stay public.</li>
+          <li>Runs a live check of the two hosts named in the AnomaPay docs and reports whether they answer.</li>
+          <li>Everything above is in Arabic by default, right to left, with an English toggle.</li>
+        </ul>
+        <h2>What it does not do</h2>
+        <ul>
+          <li>No transfer, no balance, no deposit or withdrawal. The published SDK (2.0.1) exports no backend client, and <code>backend.anoma.money</code> and <code>indexer.anoma.money</code> do not resolve. No payment is made anywhere in this app, and nothing here is simulated to look like one.</li>
+          <li>A keyring is not a funded account.</li>
+        </ul>
+        <h2>Links</h2>
+        <ul>
+          <li>Source: https://github.com/experimentt278-code/sitr</li>
+          <li>Arabic integration guide: https://github.com/experimentt278-code/sitr/blob/main/docs/ar-integration-guide.md</li>
+          <li>Evidence for the backend gap: https://github.com/experimentt278-code/sitr/blob/main/docs/evidence.md</li>
+          <li>Question filed with the SDK maintainers: https://github.com/anoma/anoma-app-sdk/issues/89</li>
+        </ul>
+      </main>
+    </div>
+    <noscript>
+      <p>This app needs JavaScript for the interactive part. The summary above describes what it does.</p>
+    </noscript>
   </body>
 </html>
